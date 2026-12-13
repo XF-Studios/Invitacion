@@ -315,6 +315,7 @@ function iniciarBotonesDeMusica() {
 
     $("abrir").onclick = () => {
     if (navigator.audioSession) navigator.audioSession.type = "playback";
+    $("puerta").classList.add("off");
     document.body.classList.add("abierto");
     reproducirMusica();
   };
