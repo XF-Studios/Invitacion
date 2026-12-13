@@ -85,6 +85,7 @@ function llenarTextos() {
 
   $("nombre").textContent = CONFIG.nombre;
   $("nombreFinal").textContent = CONFIG.nombre;
+  $("nombreCarta").textContent = CONFIG.nombre;
   $("fechaTexto").textContent = fechaLarga;
   $("fechaFinal").textContent = fechaLarga;
   $("bienvenida").textContent = CONFIG.bienvenida;
@@ -202,16 +203,22 @@ function iniciarAparicionAlDeslizar() {
   const observador = new IntersectionObserver(
     (entradas) => {
       entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("vis");
-          observador.unobserve(entrada.target);
-        }
+        entrada.target.classList.toggle("vis", entrada.isIntersecting);
       });
     },
     { threshold: 0.15 }
   );
 
   document.querySelectorAll(".rev").forEach((seccion) => observador.observe(seccion));
+
+  const portada = document.querySelector(".portada");
+  new IntersectionObserver(
+    ([entrada]) => {
+      const abierta = document.body.classList.contains("abierto");
+      portada.classList.toggle("activa", entrada.isIntersecting && abierta);
+    },
+    { threshold: 0.3 }
+  ).observe(portada);
 }
 
 
@@ -278,19 +285,27 @@ function crearMusicaSintetica() {
   setInterval(tocarCompas, 4000);
 }
 
+function iniciarMusicaSintetica() {
+  if (!contextoAudio) crearMusicaSintetica();
+  contextoAudio.resume();
+  volumenGeneral.gain.cancelScheduledValues(contextoAudio.currentTime);
+  volumenGeneral.gain.linearRampToValueAtTime(0.9, contextoAudio.currentTime + 2);
+}
+
 function reproducirMusica() {
+  if (navigator.audioSession) navigator.audioSession.type = "playback";
+
   if (CONFIG.musica) {
     if (!reproductor) {
-      reproductor = new Audio(CONFIG.musica);
+      reproductor = new Audio(CONFIG.musica + "?v=2");
       reproductor.loop = true;
-      reproductor.volume = 0.6;
+      reproductor.volume = 0.8;
+      reproductor.preload = "auto";
+      reproductor.addEventListener("error", iniciarMusicaSintetica);
     }
-    reproductor.play().catch(() => {});
+    reproductor.play().catch(iniciarMusicaSintetica);
   } else {
-    if (!contextoAudio) crearMusicaSintetica();
-    contextoAudio.resume();
-    volumenGeneral.gain.cancelScheduledValues(contextoAudio.currentTime);
-    volumenGeneral.gain.linearRampToValueAtTime(0.9, contextoAudio.currentTime + 2);
+    iniciarMusicaSintetica();
   }
 
   sonando = true;
@@ -313,11 +328,18 @@ function iniciarBotonesDeMusica() {
   $("musica").classList.add("mute");
   $("musica").onclick = () => (sonando ? pausarMusica() : reproducirMusica());
 
-    $("abrir").onclick = () => {
-    if (navigator.audioSession) navigator.audioSession.type = "playback";
-    $("puerta").classList.add("off");
-    document.body.classList.add("abierto");
+  $("abrir").onclick = () => {
+    $("puerta").classList.add("abriendo");
     reproducirMusica();
+
+    setTimeout(() => {
+      document.body.classList.add("abierto");
+      document.querySelector(".portada").classList.add("activa");
+    }, 700);
+
+    setTimeout(() => {
+      $("puerta").classList.add("off");
+    }, 3400);
   };
 }
 
