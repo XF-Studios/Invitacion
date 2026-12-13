@@ -313,7 +313,8 @@ function iniciarBotonesDeMusica() {
   $("musica").classList.add("mute");
   $("musica").onclick = () => (sonando ? pausarMusica() : reproducirMusica());
 
-  $("abrir").onclick = () => {
+    $("abrir").onclick = () => {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
     $("puerta").classList.add("off");
     document.body.classList.add("abierto");
     reproducirMusica();
