@@ -4,7 +4,15 @@ const CONFIG = {
   bienvenida: "Hoy cumplo un sueño y quiero compartirlo contigo.",
 
   fotoPortada: "",
-  fotos: [],
+  fotos: [
+  "fotos/1.jpg",
+  "fotos/2.jpg",
+  "fotos/3.jpg",
+  "fotos/4.jpg",
+  "fotos/5.jpg",
+  "fotos/6.jpg",
+  "fotos/7.jpg"
+  ],
   musica: "",
 
   iglesia: {
@@ -135,8 +143,8 @@ function iniciarContador() {
 
 function iniciarCarrusel() {
   const fotos = CONFIG.fotos.length
-    ? CONFIG.fotos
-    : [0, 1, 2, 3].map(crearFotoProvisional);
+  ? CONFIG.fotos
+  : [0, 1, 2, 3, 4, 5, 6].map(crearFotoProvisional);
 
   const pista = $("pista");
   const puntos = $("puntos");
