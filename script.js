@@ -263,29 +263,23 @@ function iniciarAparicionAlDeslizar() {
 
 
 function crearBrillos() {
-  const posiciones = [
-    [8, 6, 10, 0],
-    [90, 10, 14, 1.2],
-    [14, 34, 8, 2.1],
-    [86, 42, 12, 0.6],
-    [6, 68, 12, 1.7],
-    [93, 76, 9, 2.6],
-    [20, 94, 13, 0.9],
-    [80, 96, 10, 2.2]
-  ];
+  const capa = document.createElement("div");
+  capa.id = "brillos";
 
-  document.querySelectorAll("main section:not(.portada):not(.sin-brillo)").forEach((seccion, indice) => {
-    posiciones.forEach(([izquierda, arriba, tamano, retraso]) => {
-      const brillo = document.createElement("span");
-      brillo.className = "brillo";
-      brillo.style.left = ((izquierda + indice * 23) % 92) + 2 + "%";
-      brillo.style.top = ((arriba + indice * 11) % 92) + 2 + "%";
-      brillo.style.width = tamano + "px";
-      brillo.style.height = tamano + "px";
-      brillo.style.animationDelay = retraso + indice * 0.4 + "s";
-      seccion.appendChild(brillo);
-    });
-  });
+  for (let i = 0; i < 30; i++) {
+    const brillo = document.createElement("span");
+    const tamano = 6 + Math.random() * 10;
+    brillo.className = "brillo";
+    brillo.style.left = Math.random() * 98 + "%";
+    brillo.style.top = Math.random() * 98 + "%";
+    brillo.style.width = tamano + "px";
+    brillo.style.height = tamano + "px";
+    brillo.style.animationDelay = Math.random() * 4 + "s";
+    brillo.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+    capa.appendChild(brillo);
+  }
+
+  document.body.appendChild(capa);
 }
 
 
