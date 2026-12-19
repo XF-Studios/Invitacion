@@ -1,6 +1,6 @@
 const CONFIG = {
   nombre: "Nombre del Festejado",
-  fechaEvento: "2027-03-20T17:00:00",
+  fechaEvento: "2027-02-20T17:00:00",
   bienvenida: "Hoy cumplo un sueño y quiero compartirlo contigo.",
   mensaje: "Con la bendición de Dios y el amor que me han dado mis padres, me siento feliz de llegar a este momento de mi vida y poder hacer realidad este sueño.",
   padres: ["Nombre del papá", "Nombre de la mamá"],
@@ -9,7 +9,7 @@ const CONFIG = {
 
   fotoPortada: "portada.png",
   fotos: [
-    "info1.png",
+    "info 1.png",
     "info2.png",
     "info3.png",
     "form1.png",
@@ -265,8 +265,9 @@ function iniciarAparicionAlDeslizar() {
 function crearBrillos() {
   const capa = document.createElement("div");
   capa.id = "brillos";
+  const lista = [];
 
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 60; i++) {
     const brillo = document.createElement("span");
     const tamano = 6 + Math.random() * 10;
     brillo.className = "brillo";
@@ -277,9 +278,29 @@ function crearBrillos() {
     brillo.style.animationDelay = Math.random() * 4 + "s";
     brillo.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
     capa.appendChild(brillo);
+    lista.push({ elemento: brillo, velocidad: 0.1 + Math.random() * 0.5 });
   }
 
   document.body.appendChild(capa);
+
+  let esperando = false;
+
+  function mover() {
+    const y = window.scrollY;
+    lista.forEach((item) => {
+      item.elemento.style.translate = "0 " + y * item.velocidad + "px";
+    });
+    esperando = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!esperando) {
+      esperando = true;
+      requestAnimationFrame(mover);
+    }
+  }, { passive: true });
+
+  mover();
 }
 
 
