@@ -9,7 +9,6 @@ const CONFIG = {
 
   fotoPortada: "portada.png",
   fotos: [
-    "Info1.png",
     "info2.png",
     "info3.png",
     "form1.png",
