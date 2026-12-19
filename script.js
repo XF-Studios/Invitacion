@@ -3,7 +3,7 @@ const CONFIG = {
   fechaEvento: "2027-03-20T17:00:00",
   bienvenida: "Hoy cumplo un sueño y quiero compartirlo contigo.",
 
-  fotoPortada: "",
+  fotoPortada: "portada.png",
   fotos: [
   "info1.png",
   "info2.png",
@@ -100,7 +100,7 @@ function llenarTextos() {
   $("gracias").textContent = CONFIG.gracias;
   $("rsvpTexto").textContent = CONFIG.rsvpTexto;
 
-  $("portada.png").style.backgroundImage = `url("${CONFIG.fotoPortada || crearFotoProvisional(1)}")`;
+  $("fotoPortada").style.backgroundImage = `url("${CONFIG.fotoPortada || crearFotoProvisional(1)}")`;
 
   $("igNombre").textContent = CONFIG.iglesia.nombre;
   $("igDir").textContent = CONFIG.iglesia.direccion;
