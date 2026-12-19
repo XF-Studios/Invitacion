@@ -5,13 +5,13 @@ const CONFIG = {
 
   fotoPortada: "",
   fotos: [
-  "fotos/1.jpg",
-  "fotos/2.jpg",
-  "fotos/3.jpg",
-  "fotos/4.jpg",
-  "fotos/5.jpg",
-  "fotos/6.jpg",
-  "fotos/7.jpg"
+  "info1.png",
+  "info2.png",
+  "info3.png",
+  "form1.png",
+  "form2.png",
+  "form3.png",
+  "form5.png"
   ],
   musica: "",
 
@@ -100,7 +100,7 @@ function llenarTextos() {
   $("gracias").textContent = CONFIG.gracias;
   $("rsvpTexto").textContent = CONFIG.rsvpTexto;
 
-  $("fotoPortada").style.backgroundImage = `url("${CONFIG.fotoPortada || crearFotoProvisional(1)}")`;
+  $("portada.png").style.backgroundImage = `url("${CONFIG.fotoPortada || crearFotoProvisional(1)}")`;
 
   $("igNombre").textContent = CONFIG.iglesia.nombre;
   $("igDir").textContent = CONFIG.iglesia.direccion;
